@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭПОС</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            min-height: 80vh;
+        }
+
+        .left-menu {
+            width: 180px;
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            border-radius: 8px 0 0 8px;
+            font-size: 14px;
+        }
+
+        .left-menu div {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-left: 5px solid transparent;
+        }
+
+        .left-menu div.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 5px solid #ffc107;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .grades-table th, .grades-table td {
+            border-bottom: 1px solid #eee;
+            padding: 12px 10px;
+            text-align: left;
+        }
+
+        .grades-table th {
+            background-color: #fafafa;
+            font-weight: bold;
+            color: #555;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .right-sidebar {
+            width: 200px;
+            padding: 20px 10px;
+            background-color: #f9f9f9;
+            border-left: 1px solid #eee;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+
+        .sidebar-section h4 {
+            margin-top: 0;
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-button {
+            display: block;
+            width: 100%;
+            padding: 10px 5px;
+            margin-bottom: 5px;
+            background-color: #e9ecef;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .sidebar-button.active {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            border-color: #0056b3;
+        }
+
+        .grade-avg {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Адаптация для телефонов */
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+                margin: 0;
+            }
+            .left-menu {
+                width: 100%;
+                border-radius: 0;
+                display: flex;
+                justify-content: space-around;
+                padding: 10px 0;
+            }
+            .right-sidebar {
+                width: auto;
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+    <div class="left-menu">
+        <div>Дневник</div>
+        <div class="active">Оценки</div>
+        <div>Учеба</div>
+    </div>
+
+<div class="main-content">
+        <div class="header">
+            <h2 id="title-text">УСПЕВАЕМОСТЬ: ВСЕ ОЦЕНКИ. Кулакова Дарья Александровна.</h2>
+        </div>
+
+        <div id="view-all">
+            <table class="grades-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">ПРЕДМЕТ</th>
+                        <th style="width: 50%; text-align: center;">ОЦЕНКИ</th>
+                        <th style="width: 20%;">СР БАЛЛ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Алгебра и начала математического анализа</td><td style="text-align: center;">4 3 3 4 4 2 4 4 3 4 4 2</td><td class="grade-avg">3.42</td></tr>
+                <tr><td>Биология</td><td style="text-align: center;">3 4 4 5 4</td><td class="grade-avg">4.00</td></tr>
+                <tr><td>Вероятность и статистика</td><td style="text-align: center;">4 4 3 3 4 4 5</td><td class="grade-avg">3.86</td></tr>
+                <tr><td>География</td><td style="text-align: center;">4 5 4</td><td class="grade-avg">4.33</td></tr>
+                <tr><td>Геометрия</td><td style="text-align: center;">4 4 3 2 4 3 4 4 3 4 4</td><td class="grade-avg">3.55</td></tr>
+                <tr><td>Иностранный (английский) язык</td><td style="text-align: center;">4 4 3 3 3 4 4 5 3 4 4 5 5 3</td><td class="grade-avg">3.86</td></tr>
+                <tr><td>Информатика</td><td style="text-align: center;">5 5 4 4</td><td class="grade-avg">4.50</td></tr>
+                <tr><td>История</td><td style="text-align: center;">3 5 4 5 4 4</td><td class="grade-avg">4.17</td></tr>
+                <tr><td>Литература</td><td style="text-align: center;">4 4 4</td><td class="grade-avg">4.00</td></tr>
+                <tr><td>Обществознание</td><td style="text-align: center;">3 3 4 4 3 4 4</td><td class="grade-avg">3.57</td></tr>
+                <tr><td>Сновы безопасности и защиты Родины (ОБЗР)</td><td style="text-align: center;">5 5 5 5</td><td class="grade-avg">5.00</td></tr>
+                <tr><td>Русский язык</td><td style="text-align: center;">4 3 4 4</td><td class="grade-avg">3.75</td></tr>
+                <tr><td>Физика</td><td style="text-align: center;">5 4 4 4 4 4</td><td class="grade-avg">4.16</td></tr>
+                <tr><td>Физическая культура</td><td style="text-align: center;">5 5 4 5 4 4 3</td><td class="grade-avg">4.29</td></tr>
+                <tr><td>Химия</td><td style="text-align: center;">5 4 5</td><td class="grade-avg">4.67</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="view-final" class="hidden">
+            <table class="grades-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">ПРЕДМЕТ</th>
+                        <th style="text-align: center;">ОЦЕНКИ</th>
+                        <th style="text-align: center;"></th>
+                        <th style="text-align: center;">ГОДОВАЯ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Алгебра и начала математического анализа</td><td style="text-align: center;">3</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Биология</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Вероятность и статистика</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>География</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Геометрия</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Иностранный (английский) язык</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Информатика</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>История</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Литература</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Обществознание</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Сновы безопасности и защиты Родины (ОБЗР)</td><td style="text-align: center;">5</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Русский язык</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Физика</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Физическая культура</td><td style="text-align: center;">4</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                <tr><td>Химия</td><td style="text-align: center;">5</td><td style="text-align: center;"></td><td class="grade-avg" style="text-align: center;"></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="right-sidebar">
+        <div class="sidebar-section">
+            <h4>ОЦЕНКИ</h4>
+            <button id="btn-all" class="sidebar-button active" onclick="switchTo('all')">ВСЕ</button>
+            <button id="btn-final" class="sidebar-button" onclick="switchTo('final')">ИТОГОВЫЕ</button>
+        </div>
+        <div class="sidebar-section">
+            <button class="sidebar-button">Печать</button>
+        </div>
+        <p style="font-size: 10px; color: #aaa; text-align: center;">Кулакова Д. А.</p>
+    </div>
+</div>
+
+<script>
+    function switchTo(mode) {
+        const viewAll = document.getElementById('view-all');
+        const viewFinal = document.getElementById('view-final');
+        const btnAll = document.getElementById('btn-all');
+        const btnFinal = document.getElementById('btn-final');
+        const title = document.getElementById('title-text');
+
+        if (mode === 'all') {
+            viewAll.classList.remove('hidden');
+            viewFinal.classList.add('hidden');
+            btnAll.classList.add('active');
+            btnFinal.classList.remove('active');
+            title.innerText = "УСПЕВАЕМОСТЬ: ВСЕ ОЦЕНКИ. Кулакова Дарья Александровна.";
+        } else {
+            viewAll.classList.add('hidden');
+            viewFinal.classList.remove('hidden');
+            btnAll.classList.remove('active');
+            btnFinal.classList.add('active');
+            title.innerText = "УСПЕВАЕМОСТЬ: ИТОГОВЫЕ ОЦЕНКИ. Кулакова Дарья Александровна.";
+        }
+    }
+</script>
+
+</body>
+</html>
